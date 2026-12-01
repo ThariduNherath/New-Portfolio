@@ -9,7 +9,7 @@
   const SITE = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
   const TITLE = "Tharidu Herath - Full Stack & Data Engineer";
   const DESC = "Portfolio of Tharidu, a full stack developer and BIT undergraduate building end-to-end web products and data pipelines.";
-
+  
   export const metadata: Metadata = {
     metadataBase: new URL(SITE),
     title: { default: TITLE, template: "%s | Tharidu" },
@@ -17,6 +17,7 @@
     keywords: ["Full Stack Developer", "Data Engineer", "Next.js", "React", "Airflow", "Sri Lanka"],
     openGraph: { title: TITLE, description: DESC, url: "/", siteName: "Tharidu.dev", type: "website" },
     twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: ["/opengraph-image"] },
+     icons: { icon: "/icon.svg" },
   };
 
   export default function RootLayout({ children }: { children: React.ReactNode }) {
