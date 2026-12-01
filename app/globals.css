@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --s-bg: 10 14 20; --s-panel: 16 21 31; --s-line: 29 36 50;
+  --s-teal: 45 212 191; --s-amber: 245 166 35; --s-violet: 139 124 246;
+  --s-mist: 138 147 166; --s-fog: 199 206 219;
+}
+[data-theme="light"] {
+  --s-bg: 246 248 251; --s-panel: 255 255 255; --s-line: 220 226 236;
+  --s-teal: 13 148 136; --s-amber: 180 83 9; --s-violet: 109 91 208;
+  --s-mist: 91 100 120; --s-fog: 26 34 51;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body { background: rgb(var(--s-bg)); color: rgb(var(--s-fog)); transition: background-color 0.3s, color 0.3s; }
+::selection { background: rgb(var(--s-teal)); color: rgb(var(--s-bg)); }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: rgb(var(--s-bg)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--s-line)); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--s-teal)); }
+
+.grid-bg {
+  background-image: linear-gradient(rgb(var(--s-line)) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--s-line)) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+.text-gradient {
+  background: linear-gradient(90deg, rgb(var(--s-teal)), rgb(var(--s-violet)));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.panel { background: rgb(var(--s-panel)); border: 1px solid rgb(var(--s-line)); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
