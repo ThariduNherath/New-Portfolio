@@ -23,7 +23,23 @@ export async function GET() {
       ORDER BY d`;
     const top = await sql`
       SELECT ref, COUNT(*)::int AS clicks FROM events WHERE type = 'project_click' GROUP BY ref ORDER BY clicks DESC LIMIT 5`;
-    return NextResponse.json({ ...totals[0], series, top }, { headers: { "Cache-Control": "no-store" } });
+    const [recent, countries, devices, browsers, oses, sources, extra] = await Promise.all([
+      sql`SELECT created_at, type, ref, path, country, city, device, browser, os, screen, lang, referrer, is_returning, seconds, scroll
+          FROM events ORDER BY created_at DESC LIMIT 30`,
+      sql`SELECT country AS k, COUNT(*)::int AS n FROM events WHERE type='view' AND country IS NOT NULL GROUP BY 1 ORDER BY n DESC LIMIT 8`,
+      sql`SELECT device AS k, COUNT(*)::int AS n FROM events WHERE type='view' AND device IS NOT NULL GROUP BY 1 ORDER BY n DESC LIMIT 8`,
+      sql`SELECT browser AS k, COUNT(*)::int AS n FROM events WHERE type='view' AND browser IS NOT NULL GROUP BY 1 ORDER BY n DESC LIMIT 8`,
+      sql`SELECT os AS k, COUNT(*)::int AS n FROM events WHERE type='view' AND os IS NOT NULL GROUP BY 1 ORDER BY n DESC LIMIT 8`,
+      sql`SELECT referrer AS k, COUNT(*)::int AS n FROM events WHERE type='view' AND referrer IS NOT NULL GROUP BY 1 ORDER BY n DESC LIMIT 8`,
+      sql`SELECT COUNT(*) FILTER (WHERE is_returning)::int AS ret, COUNT(*) FILTER (WHERE is_returning IS NOT NULL)::int AS total,
+            COALESCE(AVG(seconds) FILTER (WHERE seconds > 0), 0)::int AS avg_sec,
+            COALESCE(AVG(scroll) FILTER (WHERE scroll IS NOT NULL), 0)::int AS avg_scroll
+          FROM events WHERE type='view'`,
+    ]);
+    return NextResponse.json(
+      { ...totals[0], series, top, recent, countries, devices, browsers, oses, sources, ...extra[0] },
+      { headers: { "Cache-Control": "no-store" } }
+    );
   } catch (e: any) {
     return NextResponse.json({ error: e.message }, { status: 500 });
   }

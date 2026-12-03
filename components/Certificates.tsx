@@ -36,6 +36,7 @@ function TiltCard({ c, i, onOpen }: { c: Cert; i: number; onOpen: () => void }) 
 
   return (
     <motion.div
+      className="min-w-0"
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
@@ -48,7 +49,7 @@ function TiltCard({ c, i, onOpen }: { c: Cert; i: number; onOpen: () => void }) 
         onMouseMove={move}
         onMouseLeave={leave}
         style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}
-        className="group relative w-full text-left panel rounded-xl overflow-hidden hover:border-signal-teal/50 hover:shadow-xl hover:shadow-black/30 transition-[border-color,box-shadow] duration-300"
+        className="group relative w-full min-w-0 text-left panel rounded-xl overflow-hidden hover:border-signal-teal/50 hover:shadow-xl hover:shadow-black/30 transition-[border-color,box-shadow] duration-300"
       >
         <div className="relative aspect-[4/3] overflow-hidden bg-signal-bg">
           <div className="w-full h-full transition-transform duration-500 group-hover:scale-105">
@@ -91,7 +92,7 @@ export default function Certificates() {
   }, [open]);
 
   return (
-    <section id="certs" className="relative py-16 sm:py-20 md:py-24 border-t border-signal-line bg-signal-panel/30">
+    <section id="certs" className="relative overflow-x-clip py-16 sm:py-20 md:py-24 border-t border-signal-line bg-signal-panel/30">
       <div className="max-w-6xl mx-auto px-5 sm:px-6 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <SectionHeading eyebrow="Achievements" title="Certificates" />
@@ -101,7 +102,7 @@ export default function Certificates() {
         {loading && <p className="mt-10 font-mono text-sm text-signal-mist">Loading...</p>}
         {!loading && !certs.length && <p className="mt-10 font-mono text-sm text-signal-mist">No certificates added yet.</p>}
 
-        <div className="mt-10 md:mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+        <div className="mt-10 md:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
           {certs.map((c, i) => <TiltCard key={c.id} c={c} i={i} onOpen={() => setOpen(c)} />)}
         </div>
       </div>
@@ -121,7 +122,7 @@ export default function Certificates() {
               exit={{ opacity: 0, scale: 0.92, y: 24 }}
               transition={{ type: "spring", stiffness: 260, damping: 26 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto panel rounded-2xl"
+              className="relative w-full max-w-3xl max-h-[90dvh] overflow-y-auto panel rounded-2xl"
             >
               <button
                 onClick={() => setOpen(null)}

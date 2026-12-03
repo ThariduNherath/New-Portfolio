@@ -4,10 +4,18 @@ import { motion } from "framer-motion";
 import { FolderKanban, Eye, Users, MailOpen } from "lucide-react";
 import { Project, Msg, cat, COLORS } from "./shared";
 
+type KN = { k: string; n: number }[];
+const kn = (a?: KN): [string, number][] => (a ?? []).map((r) => [r.k, r.n]);
+const rn = (c: string) => { try { return new Intl.DisplayNames(["en"], { type: "region" }).of(c) || c; } catch { return c; } };
+const fmtS = (s?: number) => (!s ? "-" : s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${s % 60}s`);
+
 type Analytics = {
   views30: number; visitors30: number; views_all: number; clicks_all: number;
   series: { day: string; views: number; uniq: number }[];
   top: { ref: string; clicks: number }[];
+  recent: { created_at: string; type: string; ref: string; path: string; country: string; city: string; device: string; browser: string; os: string; screen: string; lang: string; referrer: string; is_returning: boolean; seconds: number; scroll: number }[];
+  countries: KN; devices: KN; browsers: KN; oses: KN; sources: KN;
+  ret: number; total: number; avg_sec: number; avg_scroll: number;
 };
 
 function useCount(n: number) {
@@ -111,10 +119,14 @@ export default function Overview({ projects, messages }: { projects: Project[]; 
   const [anErr, setAnErr] = useState(false);
 
   useEffect(() => {
-    fetch("/api/analytics", { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then(setAn)
-      .catch(() => setAnErr(true));
+    const load = () =>
+      fetch("/api/analytics", { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((d) => { setAn(d); setAnErr(false); })
+        .catch(() => setAnErr(true));
+    load();
+    const t = setInterval(() => document.visibilityState === "visible" && load(), 30000);
+    return () => clearInterval(t);
   }, []);
 
   const s = useMemo(() => {
@@ -131,6 +143,14 @@ export default function Overview({ projects, messages }: { projects: Project[]; 
   }, [projects]);
 
   const unread = messages.filter((m) => !m.is_read).length;
+
+  const breakdowns: [string, [string, number][]][] = [
+    ["Countries", (an?.countries ?? []).map((r) => [rn(r.k), r.n] as [string, number])],
+    ["Traffic sources", kn(an?.sources)],
+    ["Devices", kn(an?.devices)],
+    ["Browsers", kn(an?.browsers)],
+    ["Operating systems", kn(an?.oses)],
+  ];
 
   return (
     <div className="space-y-3 sm:space-y-4">
@@ -167,6 +187,99 @@ export default function Overview({ projects, messages }: { projects: Project[]; 
           <h2 className="font-mono text-xs text-signal-violet uppercase tracking-wide mb-4">Top technologies</h2>
           <BarList rows={s.tech} empty="No data yet." />
         </div>
+      </section>
+
+      <section className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+        {breakdowns.map(([title, rows]) => (
+          <div key={title} className="panel rounded-xl p-5">
+            <h2 className="font-mono text-xs text-signal-teal uppercase tracking-wide mb-4">{title}</h2>
+            <BarList rows={rows} empty="No data yet." />
+          </div>
+        ))}
+        <div className="panel rounded-xl p-5">
+          <h2 className="font-mono text-xs text-signal-amber uppercase tracking-wide mb-4">Engagement</h2>
+          <ul className="space-y-2 font-mono text-xs text-signal-mist">
+            <li>Returning visitors <span className="text-signal-fog float-right">{an?.total ? Math.round((an.ret / an.total) * 100) : 0}%</span></li>
+            <li>Avg time on page <span className="text-signal-fog float-right">{fmtS(an?.avg_sec)}</span></li>
+            <li>Avg scroll depth <span className="text-signal-fog float-right">{an?.avg_scroll ?? 0}%</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="panel rounded-xl p-5">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="font-mono text-xs text-signal-violet uppercase tracking-wide">Recent activity</h2>
+          <span className="font-mono text-[10px] text-signal-mist">last {an?.recent?.length ?? 0} events</span>
+        </div>
+        {!an?.recent?.length ? (
+          <p className="text-sm text-signal-mist">No activity yet.</p>
+        ) : (
+          <div className="overflow-auto max-h-[460px] rounded-lg border border-signal-line">
+            <table className="w-full min-w-[860px] text-left font-mono text-[11px] text-signal-mist border-collapse">
+              <thead className="sticky top-0 z-10 bg-signal-panel text-signal-fog">
+                <tr className="border-b border-signal-line">
+                  {[
+                    ["When", "w-[110px]"],
+                    ["Event", "w-[230px]"],
+                    ["Page", "w-[60px]"],
+                    ["Location", "w-[140px]"],
+                    ["Device", "w-[190px]"],
+                    ["Source", "w-[90px]"],
+                    ["Time · Scroll", "w-[100px]"],
+                    ["Visitor", "w-[90px]"],
+                  ].map(([h, w]) => (
+                    <th key={h} className={`${w} px-3 py-2.5 font-medium uppercase tracking-wide text-[10px]`}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {an.recent.map((r, i) => {
+                  const view = r.type === "view";
+                  const dash = <span className="text-signal-mist/40">-</span>;
+                  const loc = [r.city, r.country && rn(r.country)].filter(Boolean).join(", ");
+                  const dev = [r.device, r.browser, r.os].filter(Boolean).join(" · ");
+                  return (
+                    <tr key={i} className="border-b border-signal-line/60 last:border-0 hover:bg-signal-line/20 transition-colors align-middle">
+                      <td className="px-3 py-2.5 whitespace-nowrap">
+                        <span className="text-signal-fog">
+                          {new Date(r.created_at).toLocaleString("en-GB", { day: "numeric", month: "short" })}
+                        </span>
+                        <span className="block text-[10px]">
+                          {new Date(r.created_at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}
+                        </span>
+                      </td>
+                      <td className="px-3 py-2.5">
+                        <span className="flex items-center gap-2 min-w-0">
+                          <span className={`shrink-0 w-1.5 h-1.5 rounded-full ${view ? "bg-signal-teal" : "bg-signal-amber"}`} />
+                          <span className="text-signal-fog truncate max-w-[200px]" title={view ? "View" : r.ref}>
+                            {view ? "Page view" : <>Clicked <span className="text-signal-amber">{r.ref}</span></>}
+                          </span>
+                        </span>
+                      </td>
+                      <td className="px-3 py-2.5">{r.path || dash}</td>
+                      <td className="px-3 py-2.5 whitespace-nowrap">{loc || dash}</td>
+                      <td className="px-3 py-2.5 whitespace-nowrap">
+                        {dev || dash}
+                        {(r.screen || r.lang) && <span className="block text-[10px] text-signal-mist/70">{[r.screen, r.lang].filter(Boolean).join(" · ")}</span>}
+                      </td>
+                      <td className="px-3 py-2.5">{view && r.referrer ? r.referrer : dash}</td>
+                      <td className="px-3 py-2.5 whitespace-nowrap">
+                        {view ? `${fmtS(r.seconds)} · ${r.scroll ?? 0}%` : dash}
+                      </td>
+                      <td className="px-3 py-2.5">
+                        {view ? (
+                          <span className={`inline-block rounded-full border px-2 py-0.5 text-[10px] ${r.is_returning ? "border-signal-violet/50 text-signal-violet" : "border-signal-teal/50 text-signal-teal"}`}>
+                            {r.is_returning ? "Returning" : "New"}
+                          </span>
+                        ) : dash}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
       </section>
     </div>
   );
