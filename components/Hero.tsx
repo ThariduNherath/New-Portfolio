@@ -11,68 +11,73 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center overflow-hidden pt-28 pb-20 sm:pt-24 sm:pb-16"
+      className="relative min-h-[100svh] flex items-center overflow-hidden pt-28 pb-20 sm:pt-24 sm:pb-16"
     >
       {bgReady && bgMode === "off" && <div className="absolute inset-0 grid-bg" />}
       <BackgroundScene />
-      <div className="relative z-10 max-w-6xl mx-auto w-full px-5 sm:px-6 md:px-10 grid md:grid-cols-[1.2fr_0.8fr] gap-10 md:gap-12 items-center">
+      <div className="relative z-10 max-w-6xl mx-auto w-full px-5 sm:px-6 md:px-10 grid md:grid-cols-[1.2fr_0.8fr] gap-8 sm:gap-10 md:gap-12 items-center">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="order-2 md:order-1 text-center md:text-left"
+          className="order-2 md:order-1 text-center md:text-left min-w-0"
         >
-                    <p className="font-mono text-signal-teal text-xs sm:text-sm mb-4 flex flex-wrap items-center justify-center md:justify-start gap-x-2.5 gap-y-1">
+          <p className="font-mono text-signal-teal text-[11px] xs:text-xs sm:text-sm mb-4 flex flex-wrap items-center justify-center md:justify-start gap-x-2 sm:gap-x-2.5 gap-y-1">
             <span className="flex items-center gap-1.5"><Database size={15} /> source</span>
             <ArrowRight size={14} className="text-signal-teal/50" />
             <span className="flex items-center gap-1.5"><Workflow size={15} /> transform</span>
             <ArrowRight size={14} className="text-signal-teal/50" />
             <span className="flex items-center gap-1.5"><Rocket size={15} /> deploy</span>
           </p>
-          <h1 className="font-display font-bold text-[2.1rem] leading-[1.15] sm:text-5xl sm:leading-[1.1] md:text-6xl md:leading-[1.05] text-signal-fog">
+          <h1 className="font-display font-bold text-balance text-[clamp(1.85rem,8.4vw,2.6rem)] leading-[1.15] sm:text-5xl sm:leading-[1.1] md:text-6xl md:leading-[1.05] text-signal-fog">
             Building products
             <br className="hidden sm:block" /> end to end{" "}
             <span className="text-gradient">code &amp; data.</span>
           </h1>
-          <p className="mt-6 text-signal-mist max-w-lg mx-auto md:mx-0 leading-relaxed text-sm sm:text-base">
+          <p className="mt-5 sm:mt-6 text-signal-mist max-w-lg mx-auto md:mx-0 leading-relaxed text-sm sm:text-base">
             I'm Tharidu, a full stack developer &amp; BIT undergraduate crafting
             cinematic web applications with Next.js and React, and engineering
             the data pipelines that feed intelligent products from Airflow ETL
             to real time analytics.
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center md:justify-start gap-4">
+          <div className="mt-7 sm:mt-8 w-full max-w-xs xs:max-w-sm mx-auto md:mx-0 grid grid-cols-1 xs:grid-cols-2 gap-3 sm:flex sm:max-w-none sm:w-auto sm:flex-wrap sm:items-center sm:justify-center md:justify-start sm:gap-4">
             <a
               href="#projects"
-              className="bg-signal-teal text-signal-bg font-mono text-sm font-medium px-6 py-3 rounded hover:bg-signal-teal/90 transition-colors"
+              className="flex items-center justify-center bg-signal-teal text-signal-bg font-mono text-sm font-medium px-5 sm:px-6 py-3 rounded hover:bg-signal-teal/90 active:scale-[0.98] transition"
             >
               View Projects
             </a>
             <a
               href="/api/resume"
               download
-              className="flex items-center gap-2 bg-signal-bg border border-signal-teal/40 text-signal-teal font-mono text-sm px-6 py-3 rounded hover:bg-signal-teal/10 transition-colors"
+              className="flex items-center justify-center gap-2 bg-signal-bg border border-signal-teal/40 text-signal-teal font-mono text-sm px-5 sm:px-6 py-3 rounded hover:bg-signal-teal/10 active:scale-[0.98] transition"
             >
               <Download size={16} /> Download CV
             </a>
           </div>
-          <div className="mt-10 flex items-center justify-center md:justify-start gap-5 text-signal-mist">
+          <div className="mt-8 sm:mt-10 flex items-center justify-center md:justify-start gap-2 sm:gap-3 text-signal-mist">
             <a
               href="https://github.com"
               target="_blank"
-              className="hover:text-signal-teal transition-colors"
+              rel="noreferrer"
+              aria-label="GitHub"
+              className="p-2.5 -m-0.5 hover:text-signal-teal transition-colors"
             >
               <Github size={20} />
             </a>
             <a
               href="https://linkedin.com"
               target="_blank"
-              className="hover:text-signal-teal transition-colors"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+              className="p-2.5 -m-0.5 hover:text-signal-teal transition-colors"
             >
               <Linkedin size={20} />
             </a>
             <a
               href="mailto:hello@example.com"
-              className="hover:text-signal-teal transition-colors"
+              aria-label="Email"
+              className="p-2.5 -m-0.5 hover:text-signal-teal transition-colors"
             >
               <Mail size={20} />
             </a>
@@ -83,9 +88,9 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.25 }}
-          className="relative mx-auto order-1 md:order-2"
+          className="relative mx-auto order-1 md:order-2 shrink-0"
         >
-          <div className="relative w-44 h-44 xs:w-52 xs:h-52 sm:w-64 sm:h-64 md:w-80 md:h-80 animate-float">
+          <div className="relative w-40 h-40 xs:w-48 xs:h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 animate-float">
             <motion.div
               className="absolute -inset-4 sm:-inset-6 rounded-full border border-signal-teal/20"
               animate={{ rotate: 360 }}
@@ -107,7 +112,7 @@ export default function Hero() {
                 <img
                   src="/photo.jpg"
                   alt="Tharidu portrait"
-                  className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                  className="w-full h-full object-cover grayscale hover:grayscale-0 active:grayscale-0 transition-all duration-500"
                   onError={() => setPhotoOk(false)}
                 />
               )}
@@ -118,14 +123,14 @@ export default function Hero() {
               )}
             </div>
             <motion.div
-              className="absolute -bottom-1 -left-2 sm:-bottom-2 sm:-left-6 panel rounded-lg px-2.5 py-1.5 sm:px-3 sm:py-2 font-mono text-[10px] sm:text-xs text-signal-teal shadow-lg"
+              className="absolute -bottom-1 -left-3 sm:-bottom-2 sm:-left-6 panel rounded-lg px-2 py-1 sm:px-3 sm:py-2 font-mono text-[10px] sm:text-xs text-signal-teal shadow-lg"
               animate={{ y: [0, -6, 0] }}
               transition={{ duration: 3, repeat: Infinity }}
             >
               &lt;FullStack /&gt;
             </motion.div>
             <motion.div
-              className="absolute -top-1 -right-2 sm:-top-2 sm:-right-6 panel rounded-lg px-2.5 py-1.5 sm:px-3 sm:py-2 font-mono text-[10px] sm:text-xs text-signal-amber shadow-lg"
+              className="absolute -top-1 -right-3 sm:-top-2 sm:-right-6 panel rounded-lg px-2 py-1 sm:px-3 sm:py-2 font-mono text-[10px] sm:text-xs text-signal-amber shadow-lg"
               animate={{ y: [0, 6, 0] }}
               transition={{ duration: 3.5, repeat: Infinity }}
             >
@@ -137,7 +142,8 @@ export default function Hero() {
 
       <motion.a
         href="#stack"
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-signal-mist"
+        aria-label="Scroll down"
+        className="hidden xs:block absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 p-2 text-signal-mist"
         animate={{ y: [0, 8, 0] }}
         transition={{ duration: 1.8, repeat: Infinity }}
       >
