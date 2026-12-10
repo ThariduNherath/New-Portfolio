@@ -57,7 +57,7 @@ export default function Hero() {
           </div>
           <div className="mt-8 sm:mt-10 flex items-center justify-center md:justify-start gap-2 sm:gap-3 text-signal-mist">
             <a
-              href="https://github.com"
+              href="https://github.com/ThariduNherath"
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
@@ -66,7 +66,7 @@ export default function Hero() {
               <Github size={20} />
             </a>
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/tharidu-herath/"
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
@@ -75,7 +75,7 @@ export default function Hero() {
               <Linkedin size={20} />
             </a>
             <a
-              href="mailto:hello@example.com"
+              href="mailto:thariduherath7@gmail.com"
               aria-label="Email"
               className="p-2.5 -m-0.5 hover:text-signal-teal transition-colors"
             >

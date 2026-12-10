@@ -65,7 +65,7 @@ export default function Contact() {
           </div>
           <div className="mt-4 flex items-center gap-5 text-signal-mist">
             <a href="https://github.com/ThariduNherath" target="_blank" rel="noreferrer" className="hover:text-signal-teal transition-colors"><Github size={20} /></a>
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="hover:text-signal-teal transition-colors"><Linkedin size={20} /></a>
+            <a href="https://www.linkedin.com/in/tharidu-herath/" target="_blank" rel="noreferrer" className="hover:text-signal-teal transition-colors"><Linkedin size={20} /></a>
           </div>
         </div>
 
